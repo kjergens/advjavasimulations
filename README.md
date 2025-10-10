@@ -10,9 +10,9 @@ Do the following to install VSCode, Java, other important components, and, final
  Restart VSCode and redo Steps 4 and 5.
  5. In the Command bar (at the top), copy and paste https://github.com/kjergens/advjavasimulations.git
  6. There should be a dialog pop-up that asks which folder. Select New Folder and name it workspace.
- 7. Git should download a folder called 'physicssimulations' with several subfolders and code in it.
+ 7. Git should download a folder called 'advjavasimulations' with several subfolders and code in it.
  8. Build the project by going to the menu (Terminal > Run Build Task ...)
- 9. Test if it worked by opening physicssimulations > src/main/java > GettingStarted.java
+ 9. Test if it worked by opening src/main/java > GettingStarted.java and run. If successful you'll see a chart.
 - See more in the text book. https://kjergens.github.io/csx/
 
 
