@@ -1,7 +1,7 @@
 import org.opensourcephysics.controls.AbstractSimulation;
 import org.opensourcephysics.controls.SimulationControl;
 import org.opensourcephysics.display.Circle;
-import org.opensourcephysics.display.DrawableShape;
+import org.opensourcephysics.display.DrawableShape; // will be used if we add a square
 import org.opensourcephysics.frames.PlotFrame;
 
 /**********************************************
@@ -38,11 +38,39 @@ public class MovingBallSimulation extends AbstractSimulation {
      * Required implementation of the abstract method doStep.
      * It is invoked once every 1/10 second until Stop is pressed.
      */
+    @Override
     public void doStep() {
         // Each step, change the y of the circle until it hits the bottom. 
         if (this.circle.getY() > 0) {
-            this.circle.setY(circle.getY() - 1);
+            this.circle.setY(circle.getY() - this.control.getInt("Speed"));
         }
+    }
+
+    /**
+     * OPTIONAL - Override the concrete method reset()
+     * Adds options to the Control Panel.
+     */
+    @Override
+    public void reset() {
+        this.control.setValue("Height", 300);
+		this.control.setValue("Speed", 1);
+
+    }
+
+    /**
+     * OPTIONAL - Override the concrete method initialize()
+     * Tied to the "Initialize" button. Set starting values.
+     */
+    @Override
+    public void initialize() {
+
+        // Start the ball at this x, y coordinate and add it to the plotframe
+        this.circle.setY(this.control.getDouble("Height"));
+
+        // Resize plot frame
+        plotFrame.setPreferredMinMax(-100, 100, 0, this.control.getDouble("Height")); // Scale of graph.
+        plotFrame.setSize(400,(int)this.control.getDouble("Height") * 2);
+        plotFrame.repaint();
     }
 
     // For convenience add the main method to this class.
